@@ -9,7 +9,8 @@
     "clean": "rm -rf dist # Cleans the output directory ",
     "test": "echo \"Error: no test specified\" && exit 1",
     "preview": "npx http-server dist # Previews the production build",
-    "audit": "npm audit # Runs security audits"    
+    "audit": "npm audit # Runs security audits",
+    "deploy": "node scripts/deploy.js # Deploy to 23blocks platform in seconds!"
   },
   "keywords": [
     "landing-page",
@@ -27,6 +28,7 @@
     "@babel/core": "^7.26.0",
     "@babel/preset-env": "^7.26.0",
     "@fullhuman/postcss-purgecss": "^7.0.2",
+    "archiver": "^7.0.1",
     "autoprefixer": "^10.4.20",
     "babel-loader": "^9.2.1",
     "clean-webpack-plugin": "^4.0.0",
@@ -34,6 +36,7 @@
     "css-loader": "^7.1.2",
     "css-minimizer-webpack-plugin": "^7.0.0",
     "file-loader": "^6.2.0",
+    "form-data": "^4.0.1",
     "html-loader": "^5.1.0",
     "html-webpack-plugin": "^5.6.3",
     "mini-css-extract-plugin": "^2.9.2",
