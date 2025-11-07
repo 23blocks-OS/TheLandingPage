@@ -1,15 +1,689 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My Site</title>
-  <link rel="stylesheet" href="assets/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Landing Page by 23blocks - Create beautiful, fast landing pages without expensive subscriptions. Test your ideas for free.">
+    <meta name="keywords" content="landing page, free, open source, website builder, no subscription, 23blocks">
+    <meta name="author" content="23blocks">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="The Landing Page by 23blocks - Free, Simple, Beautiful">
+    <meta property="og:description" content="Create stunning landing pages without monthly subscriptions. Perfect for testing ideas and launching projects.">
+    <meta property="og:url" content="https://23blocks.com">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@23blocks_co">
+    <meta name="twitter:title" content="The Landing Page by 23blocks">
+    <meta name="twitter:description" content="Create stunning landing pages without monthly subscriptions.">
+
+    <title>The Landing Page by 23blocks - Free, Simple, Beautiful</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6C63FF;
+            --secondary-color: #4CAF50;
+            --text-dark: #2C3E50;
+            --text-light: #6B7280;
+            --bg-light: #F9FAFB;
+            --bg-white: #FFFFFF;
+            --accent-red: #EF4444;
+            --accent-orange: #F59E0B;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-white);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .logo-highlight {
+            color: var(--secondary-color);
+        }
+
+        nav a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #4F46E5 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Problem Section */
+        .problem {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .section-title {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--text-dark);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .problem-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .problem-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--accent-red);
+        }
+
+        .problem-text {
+            color: var(--text-light);
+        }
+
+        /* Solution Section */
+        .solution {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .solution-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .solution-text {
+            flex: 1;
+        }
+
+        .solution-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .solution-text p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .solution-features {
+            flex: 1;
+            display: grid;
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            color: var(--secondary-color);
+        }
+
+        .feature-text h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .feature-text p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .benefit-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .benefit-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .benefit-description {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Who It's For Section */
+        .audience {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .audience-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .audience-emoji {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .audience-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* Comparison Section */
+        .comparison {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-top: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: left;
+        }
+
+        thead {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        .price-bad {
+            color: var(--accent-red);
+            font-weight: 600;
+        }
+
+        .price-good {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #4F46E5 0%, var(--primary-color) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .final-cta p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .solution-content {
+                flex-direction: column;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-  <h1>Welcome to The Landing Page</h1>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">The Landing Page <span class="logo-highlight">by 23blocks</span></div>
+                <nav>
+                    <a href="#problem">The Problem</a>
+                    <a href="#solution">The Solution</a>
+                    <a href="#benefits">Benefits</a>
+                    <a href="https://github.com/23blocks-OS/TheLandingPage" target="_blank">GitHub</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Create Beautiful Landing Pages<br>Without Breaking the Bank</h1>
+            <p class="hero-subtitle">Test 100 ideas, not just 10. No monthly subscriptions. No decision fatigue.</p>
+            <a href="https://github.com/23blocks-OS/TheLandingPage" class="cta-button">Get Started Free</a>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="problem">
+        <div class="container">
+            <h2 class="section-title">The Internet Got Too Expensive</h2>
+            <p style="text-align: center; font-size: 18px; color: var(--text-light); max-width: 800px; margin: 0 auto;">
+                Remember when building a website was simple? Now it costs a fortune just to test if your idea works.
+            </p>
+
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">💸</div>
+                    <div class="problem-title">$300/month</div>
+                    <p class="problem-text">That's what it costs to test 10 ideas on platforms like Framer or Wix</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">🤯</div>
+                    <div class="problem-title">Decision Fatigue</div>
+                    <p class="problem-text">10,000 options, plugins, and templates. Which one do you need?</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">🔒</div>
+                    <div class="problem-title">Vendor Lock-in</div>
+                    <p class="problem-text">Your content trapped in proprietary systems. Can't easily move or export.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">🐌</div>
+                    <div class="problem-title">Slow & Bloated</div>
+                    <p class="problem-text">Heavy frameworks and CMSs making your pages load like it's 1999</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="solution">
+        <div class="container">
+            <h2 class="section-title">A Better Way</h2>
+
+            <div class="solution-content">
+                <div class="solution-text">
+                    <h3>Back to Basics. But Better.</h3>
+                    <p>We believe creating a landing page should be simple, fast, and free.</p>
+                    <p>That's why we built The Landing Page: a modern template using HTML, CSS, and JavaScript. No bloat. No subscriptions. Just the essentials you need to test your ideas.</p>
+                    <p>Deploy anywhere for free (or nearly free), customize everything, and own your content forever.</p>
+                </div>
+
+                <div class="solution-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">
+                            <h4>Lightning Fast</h4>
+                            <p>Optimized with Webpack, lazy loading, and service workers</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-text">
+                            <h4>Fully Responsive</h4>
+                            <p>Looks perfect on mobile, tablet, and desktop</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🎨</div>
+                        <div class="feature-text">
+                            <h4>Easy to Customize</h4>
+                            <p>Change colors, text, and images with simple HTML edits</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🔍</div>
+                        <div class="feature-text">
+                            <h4>SEO Optimized</h4>
+                            <p>Built-in metadata and best practices for search engines</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🌍</div>
+                        <div class="feature-text">
+                            <h4>Deploy Anywhere</h4>
+                            <p>GitHub Pages, Cloudflare, Netlify, Vercel, AWS - your choice</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="benefits">
+        <div class="container">
+            <h2 class="section-title">Why Choose The Landing Page?</h2>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-number">$0</div>
+                    <h3 class="benefit-title">Free Forever</h3>
+                    <p class="benefit-description">
+                        No monthly subscriptions. Deploy to free platforms like GitHub Pages or Cloudflare.
+                        The only cost is your domain name (optional).
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-number">⚡</div>
+                    <h3 class="benefit-title">Launch in Minutes</h3>
+                    <p class="benefit-description">
+                        Clone the template, edit the content, and deploy.
+                        No complicated setup, no learning curve for new frameworks.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-number">🎯</div>
+                    <h3 class="benefit-title">Made for Testing Ideas</h3>
+                    <p class="benefit-description">
+                        Perfect for entrepreneurs, indie makers, and creators who want to validate ideas
+                        quickly without breaking the bank.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-number">🔓</div>
+                    <h3 class="benefit-title">You Own Everything</h3>
+                    <p class="benefit-description">
+                        Your code, your content, your domain. No vendor lock-in.
+                        Open-source and MIT licensed.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-number">🚀</div>
+                    <h3 class="benefit-title">Performance First</h3>
+                    <p class="benefit-description">
+                        Built with modern best practices: code splitting, lazy loading,
+                        image optimization, and caching strategies.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-number">🎨</div>
+                    <h3 class="benefit-title">Marketing Proven</h3>
+                    <p class="benefit-description">
+                        Template includes essential sections: hero, benefits, testimonials,
+                        FAQs, and CTAs based on conversion best practices.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audience Section -->
+    <section class="audience">
+        <div class="container">
+            <h2 class="section-title">Who Is This For?</h2>
+
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <div class="audience-emoji">👨‍💼</div>
+                    <h3 class="audience-title">Entrepreneurs</h3>
+                    <p>Test multiple business ideas without spending hundreds on subscriptions</p>
+                </div>
+
+                <div class="audience-card">
+                    <div class="audience-emoji">🎨</div>
+                    <h3 class="audience-title">Indie Makers</h3>
+                    <p>Launch side projects quickly and focus on building, not infrastructure</p>
+                </div>
+
+                <div class="audience-card">
+                    <div class="audience-emoji">📱</div>
+                    <h3 class="audience-title">Startups</h3>
+                    <p>Create landing pages for MVPs, beta programs, and product launches</p>
+                </div>
+
+                <div class="audience-card">
+                    <div class="audience-emoji">📚</div>
+                    <h3 class="audience-title">Content Creators</h3>
+                    <p>Build your personal brand with a professional online presence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison">
+        <div class="container">
+            <h2 class="section-title">The Math Doesn't Lie</h2>
+
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Platform</th>
+                            <th>10 Landing Pages</th>
+                            <th>Cost per Year</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Framer</strong></td>
+                            <td class="price-bad">$300/month</td>
+                            <td class="price-bad">$3,600/year</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wix</strong></td>
+                            <td class="price-bad">~$200/month</td>
+                            <td class="price-bad">$2,400/year</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Squarespace</strong></td>
+                            <td class="price-bad">~$180/month</td>
+                            <td class="price-bad">$2,160/year</td>
+                        </tr>
+                        <tr>
+                            <td><strong>The Landing Page</strong></td>
+                            <td class="price-good">FREE</td>
+                            <td class="price-good">$0/year 🎉</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p style="text-align: center; margin-top: 30px; font-size: 18px; color: var(--text-light);">
+                That's <strong>$3,600 saved</strong> in your first year. Imagine what else you could do with that money.
+            </p>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Ready to Test Your Ideas?</h2>
+            <p>Join entrepreneurs and makers who are building without breaking the bank.</p>
+            <a href="https://github.com/23blocks-OS/TheLandingPage" class="cta-button">Get Started Free on GitHub</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 <a href="https://23blocks.com" target="_blank">23blocks</a> |
+            Follow us on <a href="https://twitter.com/23blocks_co" target="_blank">Twitter @23blocks_co</a></p>
+            <p style="margin-top: 10px;">Open-source and MIT licensed |
+            <a href="mailto:support@23blocks.com">support@23blocks.com</a></p>
+        </div>
+    </footer>
 </body>
 </html>
