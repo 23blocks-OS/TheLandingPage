@@ -169,7 +169,30 @@ And just like that—**boom**—you’ve got a multi-page website! Whether it’
 
 Choose your deployment platform based on your needs. All options below are either completely free or have generous free tiers perfect for landing pages.
 
-### 🚀 Recommended Free Options
+### ⚡ Zero-Friction Deployment (Recommended)
+
+#### **[23blocks Platform](./docs/deployment-23blocks.md)** - Deploy in 30 Seconds
+**One command. Zero hassle. 200% less friction.**
+
+```bash
+npm run deploy
+```
+
+That's it. No account setup on multiple platforms, no config files, no waiting.
+
+- ✅ **Fastest deployment**: 30 seconds from command to live URL
+- ✅ **One command**: `npm run deploy` does everything
+- ✅ **No GitHub required**: Deploy directly from your machine
+- ✅ **No config files**: Zero configuration needed
+- ✅ **Instant URL**: Get `username.project.23blocks.com` immediately
+- ✅ **Free tier available**: Perfect for testing ideas
+- **Best for**: Anyone who wants to deploy NOW without setup friction
+
+**→ [Read the full 23blocks deployment guide](./docs/deployment-23blocks.md)**
+
+---
+
+### 🚀 Traditional Free Options
 
 | Platform | Cost | Bandwidth | Build Minutes | Best For |
 |----------|------|-----------|---------------|----------|
@@ -222,10 +245,11 @@ Click on any platform below for a complete step-by-step guide:
 
 ### 🎯 Quick Comparison
 
-**Want the absolute easiest?** → **[GitHub Pages](./docs/deployment-github-pages.md)**
+**Want zero friction?** → **[23blocks Platform](./docs/deployment-23blocks.md)** ⚡
+**Want 100% free forever?** → **[GitHub Pages](./docs/deployment-github-pages.md)**
 **Expect high traffic?** → **[Cloudflare Pages](./docs/deployment-cloudflare-pages.md)**
 **Need contact forms?** → **[Netlify](./docs/deployment-netlify.md)**
-**Want fastest deployments?** → **[Vercel](./docs/deployment-vercel.md)**
+**Want fastest builds?** → **[Vercel](./docs/deployment-vercel.md)**
 **Already use AWS?** → **[AWS Amplify](./docs/deployment-aws-amplify.md)**
 
 ### Other Options

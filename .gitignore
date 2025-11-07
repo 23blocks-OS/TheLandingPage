@@ -68,3 +68,7 @@ coverage/
 
 # Static files
 public/
+
+# 23blocks deployment
+.23blocks.config.json
+deployment.zip
