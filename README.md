@@ -165,42 +165,87 @@ Here’s how:
 
 And just like that—**boom**—you’ve got a multi-page website! Whether it’s for FAQs, a blog, or a pricing page, the setup is quick and seamless.  
 
-## How to Deploy  
+## How to Deploy
 
-### Using AWS Amplify  
-### Conecting your own repository 
-1. Push your project to a GitHub repo.  
-2. Open AWS Amplify, create a new app, and connect it to your repo.  
-3. Select a branch. Let Amplify do its thing.  
-4. Add a custom domain:  
-   - Go to your domain registrar (e.g., GoDaddy).  
-   - Add the DNS records Amplify provides.  
-   - Wait for DNS propagation.  
-5. Done. Your landing page is live under your domain.  
+Choose your deployment platform based on your needs. All options below are either completely free or have generous free tiers perfect for landing pages.
 
-#### Uploading a ZIP File to AWS Amplify
-Guide also coming soon. Patience, my friend.  
+### 🚀 Recommended Free Options
 
-### Using AWS S3 (Not Ideal, but Hey)  
-Guide coming soon.  
+| Platform | Cost | Bandwidth | Build Minutes | Best For |
+|----------|------|-----------|---------------|----------|
+| **[GitHub Pages](./docs/deployment-github-pages.md)** | 100% Free | 100GB/month | Unlimited | Simplicity, GitHub users |
+| **[Cloudflare Pages](./docs/deployment-cloudflare-pages.md)** | 100% Free | **Unlimited** 🎉 | 500/month | High traffic sites |
+| **[Netlify](./docs/deployment-netlify.md)** | Free tier | 100GB/month | 300/month | Forms, developer UX |
+| **[Vercel](./docs/deployment-vercel.md)** | Free tier | 100GB/month | 6,000/month | Speed, previews |
+| **[AWS Amplify](./docs/deployment-aws-amplify.md)** | Free tier* | 15GB/month | 1,000/month | AWS integration |
 
-### Using GitHub Pages. 
-Working on it. 
+*AWS Free tier lasts 12 months, then ~$2-5/month for typical landing pages.
 
-### Using GitLab Pages. 
-Working on it. 
+### 📚 Detailed Deployment Guides
 
-### Using Netlify
-Looking for help
+Click on any platform below for a complete step-by-step guide:
 
-### Using Cloudflare Pages. 
-Another free option. 
+#### **[GitHub Pages](./docs/deployment-github-pages.md)** - The Easiest & Free Forever
+- ✅ 100% free with no credit card required
+- ✅ Automatic deployments with GitHub Actions
+- ✅ Custom domain with free SSL
+- ✅ Perfect for open-source projects
+- **Best for**: Developers who want zero cost and maximum simplicity
 
-## Using your own server. 
-If you really, really want...
+#### **[Cloudflare Pages](./docs/deployment-cloudflare-pages.md)** - Unlimited Bandwidth
+- ✅ **Unlimited bandwidth** on free tier
+- ✅ Built-in DDoS protection
+- ✅ Fastest global CDN (275+ locations)
+- ✅ Free privacy-friendly analytics
+- **Best for**: High-traffic sites or sites expecting viral traffic
 
-### Using your own server at home 
-Almost there. 
+#### **[Netlify](./docs/deployment-netlify.md)** - Developer Favorite
+- ✅ Generous free tier
+- ✅ Built-in form handling (100 submissions/month free)
+- ✅ Instant deploy previews
+- ✅ Drag-and-drop deployment
+- **Best for**: Sites with contact forms or teams needing collaboration
+
+#### **[Vercel](./docs/deployment-vercel.md)** - Fastest Deployments
+- ✅ Lightning-fast deployments (30-60 seconds)
+- ✅ Excellent developer experience
+- ✅ 6,000 build minutes/month
+- ✅ Built-in analytics and speed insights
+- **Best for**: Developers who value speed and premium features
+
+#### **[AWS Amplify](./docs/deployment-aws-amplify.md)** - Enterprise Grade
+- ✅ Free tier for 12 months
+- ✅ CloudFront CDN included
+- ✅ Password protection for staging
+- ✅ Deep AWS integration
+- **Best for**: AWS users or those needing enterprise features
+
+### 🎯 Quick Comparison
+
+**Want the absolute easiest?** → **[GitHub Pages](./docs/deployment-github-pages.md)**
+**Expect high traffic?** → **[Cloudflare Pages](./docs/deployment-cloudflare-pages.md)**
+**Need contact forms?** → **[Netlify](./docs/deployment-netlify.md)**
+**Want fastest deployments?** → **[Vercel](./docs/deployment-vercel.md)**
+**Already use AWS?** → **[AWS Amplify](./docs/deployment-aws-amplify.md)**
+
+### Other Options
+
+#### Using AWS S3 + CloudFront
+Manual setup required. Good for advanced users who want full control. Guide coming soon.
+
+#### Using GitLab Pages
+Similar to GitHub Pages but for GitLab users. Guide coming soon.
+
+#### Using Your Own Server
+If you really want full control and have a server, you can serve the `dist` folder with any web server (nginx, Apache, etc.). Guide coming soon.
+
+### 💡 Deployment Tips
+
+1. **Always build first**: Run `npm run build` to create the `dist` folder
+2. **Test locally**: Use `npx http-server dist` to preview before deploying
+3. **Custom domains**: All platforms support custom domains with free SSL
+4. **Multiple deploys**: You can deploy to multiple platforms simultaneously for redundancy
+5. **Monitor costs**: Set up billing alerts if using paid tiers (AWS Amplify after free tier) 
 
 ## Why This Matters  
 This isn’t about a tool or a template. It’s about freedom. Freedom to create, test, and fail without worrying about overpriced subscriptions or getting lost in decision hell.  
